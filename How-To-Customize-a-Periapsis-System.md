@@ -12,9 +12,8 @@ If you've generated a system, chances are what's in the field that's revealed lo
 	"isPlanet": false,
 	"luma": 0.004,
 	"age": 5000,
-	"trueLuma": 0.004,
-	"WD": false,
 	"isPrimary": true,
+        "name": "Salibe",
 	"planets": [
 		{
 			"isPlanet": true,
@@ -129,9 +128,11 @@ Example:
 ```
 Specifies an AU☉ of 1, placing the object within the Goldilocks zone.
 
-## name : string (Optional)
+## name : string (Optional except for the main star)
 
 Specifies the name of the object. If no name is specified, the program defaults to the name `Salibe`.
+
+For stars (possibly just the main star), this field is required.
 
 Example:
 ```
@@ -139,7 +140,7 @@ Example:
 ```
 Specifies that the object's name is `Ntiscifer`.
 
-# Core Stellar Properties (required for all stars)
+# Core Stellar Properties (required unless otherwise specified)
 
 ## luma : number
 
@@ -166,7 +167,7 @@ Specifies that the star's luminosity is 0.004x that of the Sun, making it a red 
 
 Stars with luminosities greater than 2000, and their resultant supergiants and neutron stars, are not supported.
 
-## trueluma : number
+## trueluma : number (optional)
 
 Should be the same as `luma`, except where the star is a white dwarf, in which case it is 0.
 
@@ -185,7 +186,7 @@ Example:
 	"age": 4600,
 ```
 Specifies that the age of the star is 4.6 billion years, like with our Sun.
-## WD : boolean
+## WD : boolean (optional)
 
 Boolean value, specifies that the star is a white dwarf. 
 For ages up to 10200 and stars up to the luminosity of the Sun, this should be false. 
